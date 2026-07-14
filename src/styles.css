@@ -1,0 +1,215 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+html,body,#root{height:100%;margin:0;}
+body{background:#F6F1E4;}
+
+
+:root{
+  --paper:#F6F1E4; --card:#FFFDF7; --ink:#1B4B43; --ink-dark:#123330;
+  --amber:#E8A33D; --charcoal:#2A2622; --muted:#8FA79C; --alert:#C1443C; --line:#D8CFB8;
+}
+*{box-sizing:border-box;}
+.nl-root{
+  font-family:'Inter',sans-serif; background:var(--paper); color:var(--charcoal);
+  min-height:100%; display:flex; flex-direction:column; position:relative;
+}
+.nl-boot{ align-items:center; justify-content:center; gap:10px; height:480px; color:var(--ink);}
+.nl-boot p{ font-family:'IBM Plex Mono',monospace; font-size:13px;}
+
+/* header */
+.nl-header{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:14px 22px; border-bottom:1px solid var(--line); background:var(--card); flex-wrap:wrap;
+}
+.nl-brand{ display:flex; align-items:center; gap:9px; background:none; border:none; cursor:pointer; padding:0;}
+.nl-brand-mark{ width:32px; height:32px; border-radius:8px; background:var(--ink); color:var(--paper); display:flex; align-items:center; justify-content:center;}
+.nl-brand-text{ font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:22px; letter-spacing:.3px; color:var(--ink-dark);}
+.nl-brand-text em{ font-style:normal; color:var(--amber);}
+.nl-nav{ display:flex; gap:4px; }
+.nl-nav button{
+  font-family:'Inter',sans-serif; font-weight:600; font-size:13.5px; color:var(--charcoal);
+  background:none; border:none; padding:8px 12px; border-radius:7px; cursor:pointer;
+}
+.nl-nav button.is-active{ background:var(--paper); color:var(--ink-dark); }
+.nl-authbox{ display:flex; align-items:center; gap:8px; }
+.nl-who{ display:flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--ink-dark); margin-right:2px;}
+.nl-solidbtn{
+  font-family:'Inter',sans-serif; font-weight:700; font-size:13.5px; color:var(--paper);
+  background:var(--ink); border:none; padding:10px 16px; border-radius:8px; cursor:pointer;
+  display:inline-flex; align-items:center; gap:6px; white-space:nowrap;
+}
+.nl-solidbtn:hover{ background:var(--ink-dark); }
+.nl-solidbtn:disabled{ background:#B9C4BE; cursor:not-allowed; }
+.nl-solidbtn--wide{ width:100%; justify-content:center; padding:12px; font-size:14.5px;}
+.nl-ghostbtn{
+  font-family:'Inter',sans-serif; font-weight:600; font-size:13.5px; color:var(--ink-dark);
+  background:none; border:1px solid var(--line); padding:9px 14px; border-radius:8px; cursor:pointer;
+  display:inline-flex; align-items:center; gap:6px;
+}
+.nl-ghostbtn--danger{ color:var(--alert); border-color:#e6c9c6;}
+.nl-icontbtn{ background:none; border:none; color:var(--alert); cursor:pointer; padding:6px;}
+
+/* toast */
+.nl-toast{
+  position:fixed; top:18px; right:18px; z-index:50; background:var(--ink-dark); color:var(--paper);
+  padding:11px 16px; border-radius:9px; font-size:13.5px; font-weight:600; display:flex; align-items:center; gap:7px;
+  box-shadow:0 8px 22px rgba(18,51,48,.25);
+}
+.nl-toast--warn{ background:var(--alert); }
+
+.nl-main{ flex:1; padding:32px 22px 60px; max-width:1080px; margin:0 auto; width:100%; }
+
+/* hero + search */
+.nl-eyebrow{ font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:0 0 8px;}
+.nl-hero h1{ font-family:'Barlow Condensed',sans-serif; font-size:44px; line-height:1.05; font-weight:800; color:var(--ink-dark); margin:0 0 10px; max-width:640px;}
+.nl-sub{ color:#5c554a; font-size:15px; margin:0 0 26px; max-width:520px;}
+.nl-searchbar{
+  display:flex; align-items:flex-end; gap:12px; background:var(--card); border:1px solid var(--line);
+  border-radius:14px; padding:16px; flex-wrap:wrap; margin-bottom:34px;
+}
+.nl-field{ display:flex; flex-direction:column; gap:6px; font-size:12.5px; font-weight:700; color:var(--ink-dark); flex:1; min-width:140px;}
+.nl-field select, .nl-field input{
+  font-family:'Inter',sans-serif; font-size:14px; padding:10px 11px; border-radius:8px; border:1px solid var(--line);
+  background:var(--paper); color:var(--charcoal); font-weight:500;
+}
+.nl-field select:focus, .nl-field input:focus{ outline:2px solid var(--ink); outline-offset:1px; }
+.nl-swap{ background:var(--paper); border:1px solid var(--line); border-radius:8px; width:38px; height:38px; display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--ink); margin-bottom:2px;}
+.nl-fieldrow{ display:flex; gap:12px; }
+.nl-fieldrow .nl-field{ flex:1; }
+
+.nl-results-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; flex-wrap:wrap; gap:8px;}
+.nl-results-head h2{ font-size:15px; font-weight:700; display:flex; align-items:center; gap:7px; color:var(--ink-dark); margin:0;}
+.nl-results-date{ font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--muted); display:flex; align-items:center; gap:5px;}
+.nl-empty{ background:var(--card); border:1px dashed var(--line); border-radius:12px; padding:30px; text-align:center; color:#6b6459;}
+.nl-empty-sub{ font-size:13px; color:var(--muted); }
+
+.nl-tripcards{ display:flex; flex-direction:column; gap:12px; }
+.nl-tripcard{
+  background:var(--card); border:1px solid var(--line); border-radius:13px; padding:16px 18px;
+  display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+}
+.nl-tripcard-route{ display:flex; align-items:center; gap:14px; }
+.nl-tripcard-route > div{ display:flex; flex-direction:column; font-size:13px; color:var(--muted); }
+.nl-tripcard-route strong{ font-family:'Barlow Condensed',sans-serif; font-size:22px; color:var(--ink-dark); font-weight:700;}
+.nl-dotted{ display:flex; flex-direction:column; align-items:center; font-size:11px; color:var(--muted); gap:2px; border-bottom:1.5px dashed var(--line); min-width:70px; padding-bottom:14px; position:relative;}
+.nl-tripcard-meta{ display:flex; gap:14px; font-size:12.5px; color:#6b6459; margin-top:6px;}
+.nl-tripcard-meta span{ display:flex; align-items:center; gap:5px; }
+.nl-tripcard-buy{ display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
+.nl-price{ font-family:'Barlow Condensed',sans-serif; font-size:20px; font-weight:700; color:var(--ink-dark);}
+
+/* trip / seat selection */
+.nl-back{ background:none; border:none; color:var(--ink-dark); font-weight:600; font-size:13.5px; display:flex; align-items:center; gap:4px; cursor:pointer; padding:0 0 18px; }
+.nl-trip-layout{ display:grid; grid-template-columns:1.4fr 1fr; gap:22px; align-items:start; }
+.nl-trip-info h2{ font-family:'Barlow Condensed',sans-serif; font-size:28px; color:var(--ink-dark); display:flex; align-items:center; gap:8px; margin:0 0 4px;}
+.nl-trip-sub{ font-size:13px; color:var(--muted); margin:0 0 20px; display:flex; align-items:center; gap:4px; flex-wrap:wrap;}
+.nl-bus{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; }
+.nl-bus-head{ display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:10px; margin-bottom:14px; }
+.nl-seatgrid{ display:flex; flex-direction:column; gap:8px; max-width:280px; margin:0 auto; }
+.nl-seatrow{ display:flex; justify-content:space-between; gap:22px; }
+.nl-seatpair{ display:flex; gap:6px; }
+.nl-seat{
+  width:44px; height:38px; border-radius:7px; border:1px solid var(--line); background:var(--paper);
+  font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:var(--ink-dark); cursor:pointer;
+}
+.nl-seat--empty{ visibility:hidden; }
+.nl-seat--booked{ background:#E3DCC9; color:#B0A88F; border-style:dashed; cursor:not-allowed; }
+.nl-seat--selected{ background:var(--amber); color:#402c0a; border-color:var(--amber); }
+.nl-legend{ display:flex; gap:16px; margin-top:16px; font-size:11.5px; color:#6b6459; justify-content:center;}
+.nl-legend span{ display:flex; align-items:center; gap:5px; }
+.nl-dot{ width:9px; height:9px; border-radius:3px; display:inline-block; }
+.nl-dot--free{ background:var(--paper); border:1px solid var(--line); }
+.nl-dot--sel{ background:var(--amber); }
+.nl-dot--taken{ background:#E3DCC9; }
+.nl-hint{ text-align:center; font-size:12px; color:var(--muted); margin:12px 0 0;}
+
+.nl-trip-summary{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; position:sticky; top:16px;}
+.nl-trip-summary h3{ font-size:14px; margin:0 0 12px; color:var(--ink-dark); }
+.nl-seatlist{ list-style:none; margin:0 0 14px; padding:0; display:flex; flex-direction:column; gap:7px; }
+.nl-seatlist li{ display:flex; justify-content:space-between; font-size:13.5px; color:#5c554a; }
+.nl-seatlist li span{ font-family:'IBM Plex Mono',monospace; color:var(--ink-dark); font-weight:600; }
+.nl-summary-total{ display:flex; justify-content:space-between; align-items:center; border-top:1px dashed var(--line); padding-top:12px; margin-bottom:16px; }
+.nl-summary-total strong{ font-family:'Barlow Condensed',sans-serif; font-size:22px; color:var(--ink-dark); }
+
+/* checkout */
+.nl-paycard{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; }
+.nl-paycard h2{ display:flex; align-items:center; gap:8px; font-size:18px; color:var(--ink-dark); margin:0 0 6px;}
+.nl-simnote{ font-size:12px; color:var(--muted); display:flex; align-items:center; gap:5px; margin:0 0 16px;}
+.nl-formerror{ background:#FBEAE8; color:var(--alert); font-size:13px; font-weight:600; padding:9px 12px; border-radius:8px; margin-bottom:14px;}
+
+/* confirmation ticket */
+.nl-confirm-view{ display:flex; flex-direction:column; align-items:center; gap:22px; }
+.nl-ticket{
+  width:100%; max-width:460px; background:var(--card); border:1px solid var(--line); border-radius:18px;
+  padding:24px 26px; position:relative;
+}
+.nl-ticket-top{ display:flex; justify-content:space-between; align-items:flex-start; color:var(--ink-dark); margin-bottom:16px;}
+.nl-ticket-top h2{ font-family:'Barlow Condensed',sans-serif; font-size:24px; display:flex; align-items:center; gap:7px; margin:2px 0 0;}
+.nl-ticket-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px 20px; margin-bottom:16px; }
+.nl-ticket-grid span{ display:block; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin-bottom:3px;}
+.nl-ticket-grid strong{ font-size:14.5px; color:var(--charcoal); }
+.nl-punchrow{ display:flex; justify-content:space-between; margin:6px 0 16px; }
+.nl-punch{ width:8px; height:8px; border-radius:50%; background:var(--paper); border:1px solid var(--line); }
+.nl-ticket-bottom{ display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:14px;}
+.nl-code{ font-family:'IBM Plex Mono',monospace; font-size:15px; color:var(--ink-dark); }
+.nl-ticket-total{ text-align:right; }
+.nl-ticket-total strong{ font-family:'Barlow Condensed',sans-serif; font-size:24px; color:var(--ink-dark); display:block;}
+.nl-ticket-total span{ font-size:11px; color:var(--muted); }
+.nl-barcode{ display:flex; gap:2px; align-items:flex-end; height:34px; }
+.nl-barcode span{ background:var(--charcoal); height:100%; display:inline-block; }
+.nl-confirm-actions{ display:flex; gap:12px; }
+
+/* my bookings */
+.nl-mybookings-view h2{ font-family:'Barlow Condensed',sans-serif; font-size:26px; color:var(--ink-dark); margin:0 0 18px;}
+.nl-bookinglist{ display:flex; flex-direction:column; gap:10px; }
+.nl-bookingrow{
+  background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px;
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+}
+.nl-bookingrow.is-cancelled{ opacity:.55; }
+.nl-bookingrow strong{ color:var(--ink-dark); font-size:14.5px; }
+.nl-bookingrow span{ display:block; font-size:12.5px; color:var(--muted); margin-top:3px;}
+.nl-bookingrow-right{ display:flex; align-items:center; gap:12px; }
+.nl-pill{ font-size:11px; font-weight:700; padding:4px 9px; border-radius:100px; text-transform:capitalize;}
+.nl-pill--ok{ background:#E4EFE9; color:var(--ink); }
+.nl-pill--muted{ background:#EDE9DD; color:#8a8271; }
+
+/* auth */
+.nl-auth-view{ display:flex; justify-content:center; padding:20px 0; }
+.nl-authcard{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:28px; width:100%; max-width:380px; }
+.nl-authcard h2{ font-family:'Barlow Condensed',sans-serif; font-size:26px; color:var(--ink-dark); margin:0 0 16px;}
+.nl-authcard .nl-field{ margin-bottom:14px; }
+.nl-authswitch{ text-align:center; font-size:13px; margin-top:16px; color:#6b6459;}
+.nl-authswitch button{ background:none; border:none; color:var(--ink); font-weight:700; cursor:pointer; text-decoration:underline; padding:0;}
+.nl-authhint{ text-align:center; font-size:11.5px; color:var(--muted); margin-top:12px; }
+.nl-authhint code{ font-family:'IBM Plex Mono',monospace; background:var(--paper); padding:1px 5px; border-radius:4px; }
+
+/* admin */
+.nl-admin-tabs{ display:flex; gap:6px; margin-bottom:22px; flex-wrap:wrap; }
+.nl-admin-tabs button{
+  display:flex; align-items:center; gap:6px; font-weight:700; font-size:13px; padding:9px 14px;
+  border-radius:9px; border:1px solid var(--line); background:var(--card); color:var(--charcoal); cursor:pointer;
+}
+.nl-admin-tabs button.is-active{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
+.nl-statgrid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(160px,1fr)); gap:12px; }
+.nl-statcard{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px;}
+.nl-statcard span{ display:block; font-size:12px; color:var(--muted); margin-bottom:6px;}
+.nl-statcard strong{ font-family:'Barlow Condensed',sans-serif; font-size:24px; color:var(--ink-dark); }
+.nl-admin-trips{ display:grid; grid-template-columns:300px 1fr; gap:20px; align-items:start;}
+.nl-newtrip{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+.nl-newtrip h3{ display:flex; align-items:center; gap:6px; font-size:14.5px; color:var(--ink-dark); margin:0 0 14px;}
+.nl-newtrip .nl-field{ margin-bottom:12px; }
+.nl-admintable-wrap{ background:var(--card); border:1px solid var(--line); border-radius:14px; overflow-x:auto; }
+.nl-admintable{ width:100%; border-collapse:collapse; font-size:13px; }
+.nl-admintable th{ text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); padding:12px 14px; border-bottom:1px solid var(--line); }
+.nl-admintable td{ padding:11px 14px; border-bottom:1px solid var(--line); color:#4a453b; }
+.nl-admintable tr:last-child td{ border-bottom:none; }
+.nl-mono{ font-family:'IBM Plex Mono',monospace; font-size:12px; }
+
+.nl-footer{ text-align:center; font-size:12px; color:var(--muted); padding:18px; border-top:1px solid var(--line); }
+
+@media (max-width:780px){
+  .nl-trip-layout, .nl-admin-trips{ grid-template-columns:1fr; }
+  .nl-hero h1{ font-size:32px; }
+  .nl-header{ flex-direction:column; align-items:stretch; }
+  .nl-nav{ order:3; justify-content:center; }
+}
